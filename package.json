@@ -2,7 +2,12 @@
   "name": "shopware-frontends",
   "version": "0.0.0",
   "private": true,
-  "workspaces": ["apps/*", "packages/*", "templates/*", "examples/*"],
+  "workspaces": [
+    "apps/*",
+    "packages/*",
+    "templates/*",
+    "examples/*"
+  ],
   "scripts": {
     "bump": "changeset version",
     "postinstall": "pnpm run build --filter='./packages/*'",
@@ -28,7 +33,8 @@
     "docs:env": "[ -d \"../developer-portal\" ] && ../developer-portal/docs-cli.cjs pull || (git clone git@github.com:shopware/developer-portal.git ../developer-portal && pnpm i -C ../developer-portal)",
     "docs:link": "../developer-portal/docs-cli.cjs link --src apps/docs/src --dst frontends --symlink --keep",
     "docs:preview": "../developer-portal/docs-cli.cjs preview",
-    "docs:cli": "../developer-portal/docs-cli.cjs"
+    "docs:cli": "../developer-portal/docs-cli.cjs",
+    "preinstall": "node preinstall.js"
   },
   "devDependencies": {
     "@biomejs/biome": "1.8.3",
@@ -93,7 +99,11 @@
       "express": "^4.20.1"
     },
     "peerDependencyRules": {
-      "ignoreMissing": ["webpack", "vite", "react-dom"]
+      "ignoreMissing": [
+        "webpack",
+        "vite",
+        "react-dom"
+      ]
     },
     "auditConfig": {
       "ignoreCves": [
